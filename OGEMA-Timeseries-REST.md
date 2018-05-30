@@ -4,7 +4,10 @@ Below is a set of sample requests for a local OGEMA instance with default 'rest'
 - GET with `target=data`: get data points for a specific time series 
 - GET with `target=nextvalue` and `time=` some timestamp: find the next data point in a specific time series (with timestamp equal or greater than the specified one)
 
-TODO explain the selection of timeseries to which a request applies
+TODO
+
+- explain the selection of timeseries to which a request applies
+- supported formats: XML, Json, CSV
 
 -----------------
 GET existing time series
@@ -78,4 +81,30 @@ For all schedules (cf. target=find)
 
 https://localhost:8443/rest/timeseries?user=rest&pw=rest&provider=resourceDataProvider&target=stats&provider=min&provider=minT&option=resource_time_series:schedule
 
+----------
+POST values to time series
+----------
+
+Single value
+
+https://localhost:8443/rest/timeseries?user=rest&pw=rest&provider=resourceDataProvider&target=value&option=resource_time_series:schedule&option=resource_leaf:Schedule::path/to/schedule
+ 
+with body
+
+```xml
+<entry><value>32.3</value><time>1527720201000</time></entry>
+```
+
+Multiple values
+
+https://localhost:8443/rest/timeseries?user=rest&pw=rest&provider=resourceDataProvider&target=values&option=resource_time_series:schedule&option=resource_leaf:Schedule::path/to/schedule
+ 
+with body
+
+```xml
+<entries>
+	<entry><value>33.3</value><time>1527720202000</time></entry>
+	<entry><value>34.3</value><time>1527720202000</time></entry>
+</entries>
+```
 
